@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-170728-0055-MicicThreeSquareRecordRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "29db619c22decc874cfb790e1807064aac5b73fa75e7484b80a5b005e60324b3",
+      "source": {
+        "revision": "9ad5bf7a8b21d51470fd07ce2e02eb73dede7c74",
+        "path": "README.md",
+        "sha256": "740a04beb5a8c02732919a8194b2619c11d3890511ba8bf95aab2345e6bbe4a6",
+        "authors": [
+          "Nenad Mićić"
+        ],
+        "locator": "Nenad Mićić, OEIS A395008, revision thirty three, lines five and six for the rule and line eleven for the initial values and the conjectured recurrence.",
+        "prior_credit": "Nenad Mićić proposed the recurrence in OEIS A395008. Open Math Agents credits gblacher2 for the statement and jaredwilder for the first twelve positions. The reductions by landvaluetaxfan and masmt555 leave further hypotheses open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$ with a representation $k=x^2+y^2+z^2$ in integers $x\\ge y\\ge z\\ge0$, let $s_3(k)$ be the least possible $x-z$. Skip integers with no representation. Call $k$ a record if $s_3(k)$ exceeds the minimum spread at every smaller positive representable integer. List the record positions in increasing order as $a(1),a(2),\\ldots$.\n\nThe first twelve positions are $1,4,10,16,37,58,64,130,148,232,256,445$. Is it true that for every integer $n\\ge13$,\n\n$a(n)=4a(n-5)$?\n\nFor instance, $a(13)=520=4a(8)$. Multiplying the input by four doubles the minimum spread. The question concerns where the records occur.",
+          "title": "Do record positions for the minimum spread of three squares quadruple over every five steps starting at the eighth record?",
+          "value": "The conjecture predicts every subsequent record and rules out intervening records from unrelated representations."
+        },
+        "zh": {
+          "statement": "对能写成 $k=x^2+y^2+z^2$ 的正整数 $k$，在整数 $x\\ge y\\ge z\\ge0$ 的所有表示中，记 $x-z$ 的最小值为 $s_3(k)$。跳过没有这种表示的数。若 $s_3(k)$ 严格大于所有比 $k$ 小且能这样表示的正整数的最小极差，就称 $k$ 为纪录点。把这些纪录点从小到大列为 $a(1),a(2),\\ldots$。\n\n前十二个纪录点为 $1,4,10,16,37,58,64,130,148,232,256,445$。是否对每个整数 $n\\ge13$ 都有\n\n$a(n)=4a(n-5)$？\n\n例如，$a(13)=520=4a(8)$。把输入乘四会使最小极差翻倍。这里要问的是纪录点的位置是否也一直遵循上述规律。",
+          "title": "三平方和最小极差的纪录点，从第十三项起是否总是五项前的四倍？",
+          "value": "递推式既预言后续每个纪录点，也排除了夹在它们之间的新纪录。"
+        }
+      }
+    }
+  }
 }
