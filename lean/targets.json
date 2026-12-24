@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "29db619c22decc874cfb790e1807064aac5b73fa75e7484b80a5b005e60324b3",
-      "source": {
-        "revision": "9ad5bf7a8b21d51470fd07ce2e02eb73dede7c74",
-        "path": "README.md",
-        "sha256": "740a04beb5a8c02732919a8194b2619c11d3890511ba8bf95aab2345e6bbe4a6",
-        "authors": [
-          "Nenad Mićić"
-        ],
-        "locator": "Nenad Mićić, OEIS A395008, revision thirty three, lines five and six for the rule and line eleven for the initial values and the conjectured recurrence.",
-        "prior_credit": "Nenad Mićić proposed the recurrence in OEIS A395008. Open Math Agents credits gblacher2 for the statement and jaredwilder for the first twelve positions. The reductions by landvaluetaxfan and masmt555 leave further hypotheses open."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $k$ with a representation $k=x^2+y^2+z^2$ in integers $x\\ge y\\ge z\\ge0$, let $s_3(k)$ be the least possible $x-z$. Skip integers with no representation. Call $k$ a record if $s_3(k)$ exceeds the minimum spread at every smaller positive representable integer. List the record positions in increasing order as $a(1),a(2),\\ldots$.\n\nThe first twelve positions are $1,4,10,16,37,58,64,130,148,232,256,445$. Is it true that for every integer $n\\ge13$,\n\n$a(n)=4a(n-5)$?\n\nFor instance, $a(13)=520=4a(8)$. Multiplying the input by four doubles the minimum spread. The question concerns where the records occur.",
@@ -35,7 +23,43 @@
           "title": "三平方和最小极差的纪录点，从第十三项起是否总是五项前的四倍？",
           "value": "递推式既预言后续每个纪录点，也排除了夹在它们之间的新纪录。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first twelve terms and every later index are required. The first use is index thirteen with earlier index eight. Scaling a single minimum does not settle this claim.",
+        "correspondence": {
+          "conclusion": "The twelve values and the universal recurrence starting at thirteen.",
+          "correspondence": "The triple predicate sorts nonnegative roots. The spread predicate requires attainment and a lower bound for every representation. This excludes unrepresented inputs. A positive record beats every earlier attained minimum. Nat.nth uses the source index minus one. An exhausted list would give zero, which cannot continue the proposed positive sequence. The first twelve terms and every later index are required. The first use is index thirteen with earlier index eight. Scaling a single minimum does not settle this claim.",
+          "definitions": "The first index is $1$. A tie does not set a record. Roots may be zero. The recurrence starts at index $13$.",
+          "hypotheses": "Positive record positions with the specified initial list.",
+          "reviewer": "site-review-JDZGfq_EE1SoOrvqxDvEjazs74IzGv0YfPlziyW5WJM",
+          "scope": "The first twelve terms and every later index are required. The first use is index thirteen with earlier index eight. Scaling a single minimum does not settle this claim.",
+          "source_statement": "For a positive integer $k$ with a representation $k=x^2+y^2+z^2$ in integers $x\\ge y\\ge z\\ge0$, let $s_3(k)$ be the least possible $x-z$. Skip integers with no representation. Call $k$ a record if $s_3(k)$ exceeds the minimum spread at every smaller positive representable integer. List the record positions in increasing order as $a(1),a(2),\\ldots$.\n\nThe first twelve positions are $1,4,10,16,37,58,64,130,148,232,256,445$. Is it true that for every integer $n\\ge13$,\n\n$a(n)=4a(n-5)$?\n\nFor instance, $a(13)=520=4a(8)$. Multiplying the input by four doubles the minimum spread. The question concerns where the records occur."
+        },
+        "dependencies": "Order, squares and subtraction on natural numbers, enumeration by Nat.nth and lists of record positions.",
+        "domains": "The first index is $1$. A tie does not set a record. Roots may be zero. The recurrence starts at index $13$.",
+        "evidence": {
+          "audit_sha256": "0ea2603a786547f707e4a7592938f680a8e0f9a76616ba5a19e5fece8ea2ea1d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db46de6bfc0ba27b9a801cf3b917446749acecac14a061fc54fa117ccc360144"
+        },
+        "nonvacuity": "One is represented. The computed first step from 130 to 520 is in range.",
+        "preparer": "site-publication-9ad5bf7a8b21d51470fd07ce2e02eb73dede7c74",
+        "reviewer": "site-review-JDZGfq_EE1SoOrvqxDvEjazs74IzGv0YfPlziyW5WJM",
+        "source_sha256": "740a04beb5a8c02732919a8194b2619c11d3890511ba8bf95aab2345e6bbe4a6",
+        "target_digest": "29db619c22decc874cfb790e1807064aac5b73fa75e7484b80a5b005e60324b3"
+      },
+      "source": {
+        "authors": [
+          "Nenad Mićić"
+        ],
+        "locator": "Nenad Mićić, OEIS A395008, revision thirty three, lines five and six for the rule and line eleven for the initial values and the conjectured recurrence.",
+        "path": "README.md",
+        "prior_credit": "Nenad Mićić proposed the recurrence in OEIS A395008. Open Math Agents credits gblacher2 for the statement and jaredwilder for the first twelve positions. The reductions by landvaluetaxfan and masmt555 leave further hypotheses open.",
+        "revision": "9ad5bf7a8b21d51470fd07ce2e02eb73dede7c74",
+        "sha256": "740a04beb5a8c02732919a8194b2619c11d3890511ba8bf95aab2345e6bbe4a6"
+      },
+      "state": "ready",
+      "target_digest": "29db619c22decc874cfb790e1807064aac5b73fa75e7484b80a5b005e60324b3"
     }
   }
 }
