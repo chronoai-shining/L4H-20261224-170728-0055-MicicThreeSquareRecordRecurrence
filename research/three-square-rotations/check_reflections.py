@@ -1,6 +1,25 @@
 from collections import Counter
 from math import isqrt
 
+
+def prime_one_mod_four_factor(k):
+    if k < 1:
+        return None
+    for p in range(2, isqrt(k) + 1):
+        if k % p:
+            continue
+        if p % 4 == 1:
+            return p
+        while k % p == 0:
+            k //= p
+    return k if k % 4 == 1 and k > 1 else None
+
+
+def split_root(k, p):
+    a, b = next((a, isqrt(p-a*a)) for a in range(1, isqrt(p)) if a*a + isqrt(p-a*a)**2 == p)
+    m = k // p
+    return abs(a*a-b*b)*m, 2*a*b*m
+
 limit = 50000
 squarefree = bytearray([1]) * (limit + 1)
 for p in range(2, isqrt(limit) + 1):
@@ -39,6 +58,16 @@ for x in range(1, isqrt(limit) + 1):
                     assert min(candidate) >= 0 and sum(u * u for u in candidate) == n
                     assert max(candidate) - min(candidate) < x - z
                     methods.add(name)
+            counts[category, 'prior union'] += bool(methods)
+            if z == 0:
+                for k, keep in ((x, y), (y, x)):
+                    p = prime_one_mod_four_factor(k)
+                    if not p:
+                        continue
+                    candidate = (*split_root(k, p), keep)
+                    assert sum(u*u for u in candidate) == n
+                    assert max(candidate) - min(candidate) < x - z
+                    methods.add('split zero root')
             for method in methods:
                 counts[category, method] += 1
             counts[category, 'union'] += bool(methods)
